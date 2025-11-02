@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ note.title }} - Personal Notes{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <!-- Note Header -->
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
+        <div>
+            <h1>{{ note.title }}</h1>
+            <p style="color: #666; margin: 0;">
+                {{ note.get_category_display }} • 
+                Created: {{ note.created_at|date:"M d, Y g:i A" }}
+                {% if note.updated_at != note.created_at %}
+                    • Updated: {{ note.updated_at|date:"M d, Y g:i A" }}
+                {% endif %}
+            </p>
+        </div>
+        
+        <div style="display: flex; gap: 0.5rem;">
+            <a href="{% url 'notes:delete' note.pk %}" class="btn btn-danger" style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">🗑️ Delete</a>
+        </div>
+    </div>
+    
+    <!-- Note Content -->
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <div style="white-space: pre-wrap; line-height: 1.6;">{{ note.content }}</div>
+    </div>
+    
+    <!-- Actions -->
+    <div style="text-align: center;">
+        <a href="{% url 'notes:list' %}" class="btn" style="margin-right: 1rem;">📋 Back to Notes</a>
+        <a href="{% url 'notes:create' %}" class="btn">➕ Create New Note</a>
+    </div>
+    
+    <!-- Data Protection Info -->
+    <div style="background: #e8f5e8; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+        <h4>🔒 Data Protection Active</h4>
+        <p><strong>Owner:</strong> {{ note.owner.username }} (ID: {{ note.owner.id }})</p>
+        <p><strong>Current User:</strong> {{ user.username }} (ID: {{ user.id }})</p>
+        <p><strong>Note ID:</strong> {{ note.pk }}</p>
+        <p style="color: #666; font-size: 0.9rem; margin-top: 1rem;">
+            This note can only be viewed by its owner. Django automatically filters data based on the logged-in user.
+        </p>
+    </div>
+</div>
+{% endblock %}

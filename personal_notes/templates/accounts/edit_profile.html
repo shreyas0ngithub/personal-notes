@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile - Personal Notes{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h2 style="text-align: center; color: #333; margin-bottom: 2rem;">✏️ Edit Your Profile</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.avatar.id_for_label }}">Avatar (Emoji):</label>
+            {{ form.avatar }}
+            {% if form.avatar.errors %}
+                <div style="color: red; font-size: 0.9rem;">{{ form.avatar.errors }}</div>
+            {% endif %}
+            <small style="color: #666; font-size: 0.8rem;">Choose an emoji to represent you</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.location.id_for_label }}">Location:</label>
+            {{ form.location }}
+            {% if form.location.errors %}
+                <div style="color: red; font-size: 0.9rem;">{{ form.location.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.birth_date.id_for_label }}">Birth Date:</label>
+            {{ form.birth_date }}
+            {% if form.birth_date.errors %}
+                <div style="color: red; font-size: 0.9rem;">{{ form.birth_date.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.theme.id_for_label }}">Theme Preference:</label>
+            {{ form.theme }}
+            {% if form.theme.errors %}
+                <div style="color: red; font-size: 0.9rem;">{{ form.theme.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.bio.id_for_label }}">Bio:</label>
+            {{ form.bio }}
+            {% if form.bio.errors %}
+                <div style="color: red; font-size: 0.9rem;">{{ form.bio.errors }}</div>
+            {% endif %}
+            <small style="color: #666; font-size: 0.8rem;">Tell us about yourself (max 500 characters)</small>
+        </div>
+        
+        {% if form.non_field_errors %}
+            <div style="color: red; margin-bottom: 1rem;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+        
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn" style="flex: 1;">
+                Save Changes ✅
+            </button>
+            <a href="{% url 'accounts:profile' %}" class="btn" style="flex: 1; text-align: center; background-color: #6c757d;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

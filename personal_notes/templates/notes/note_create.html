@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Note - Personal Notes{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h2>➕ Create New Note</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="title">Title:</label>
+            <input type="text" name="title" id="title" required maxlength="200"
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+                   placeholder="Enter note title...">
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <select name="category" id="category"
+                    style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <option value="personal">📝 Personal</option>
+                <option value="work">💼 Work</option>
+                <option value="study">📚 Study</option>
+                <option value="ideas">💡 Ideas</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="content">Content:</label>
+            <textarea name="content" id="content" rows="12" required
+                      style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical; font-family: inherit;"
+                      placeholder="Write your note content here...&#10;&#10;You can write multiple lines...&#10;Add your thoughts, ideas, or reminders..."></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn" style="flex: 1;">
+                💾 Save Note
+            </button>
+            <a href="{% url 'notes:home' %}" class="btn" style="flex: 1; text-align: center; background-color: #6c757d;">
+                ❌ Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+    <h4>🔒 Privacy & Security</h4>
+    <p><strong>Your note will be:</strong></p>
+    <ul style="margin: 0.5rem 0;">
+        <li>✅ Automatically linked to your account ({{ user.username }})</li>
+        <li>✅ Only visible to you</li>
+        <li>✅ Stored securely in the database</li>
+        <li>✅ Protected from other users</li>
+    </ul>
+    <p style="color: #666; font-size: 0.9rem; margin-top: 1rem;">
+        <strong>Database Info:</strong> Your User ID ({{ user.id }}) will be automatically set as the note owner.
+    </p>
+</div>
+{% endblock %}

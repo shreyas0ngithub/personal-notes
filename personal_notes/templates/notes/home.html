@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if user.is_authenticated %}
+    <div class="welcome">
+        <h1>{{ user.profile.avatar }} Welcome, {{ user.get_full_name|default:user.username }}!</h1>
+        <p>You have <strong>{{ notes_count }}</strong> personal notes.</p>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; margin: 2rem 0;">
+        <a href="{% url 'notes:create' %}" class="btn">➕ Create New Note</a>
+        <a href="{% url 'notes:list' %}" class="btn">📋 View All Notes</a>
+    </div>
+
+    {% if user_notes %}
+        <h3>Recent Notes:</h3>
+        {% for note in user_notes %}
+            <div style="background: #f8f9fa; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; border-left: 4px solid #007bff;">
+                <h4><a href="{% url 'notes:detail' note.pk %}" style="text-decoration: none;">{{ note.title }}</a></h4>
+                <p style="color: #666; margin: 0.5rem 0;">{{ note.get_category_display }} • {{ note.updated_at|date:"M d, Y" }}</p>
+                <p>{{ note.content|truncatewords:20 }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 3rem; background: #f8f9fa; border-radius: 8px;">
+            <h3>No notes yet! 📝</h3>
+            <p>Create your first note to get started.</p>
+            <a href="{% url 'notes:create' %}" class="btn">Create First Note</a>
+        </div>
+    {% endif %}
+
+{% else %}
+    <div class="welcome">
+        <h1>Welcome to Personal Notes! 📝</h1>
+        <p>Secure, private notes just for you.</p>
+        <div style="margin-top: 2rem;">
+            <a href="{% url 'accounts:login' %}" class="btn">Login</a>
+            <a href="{% url 'accounts:register' %}" class="btn" style="margin-left: 1rem;">Register</a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

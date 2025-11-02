@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Personal Notes{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 4rem;">{{ profile.avatar }}</div>
+        <h2>{{ user.get_full_name|default:user.username }}'s Profile</h2>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h3>Account Information</h3>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Full Name:</strong> {{ user.get_full_name|default:"Not provided" }}</p>
+        <p><strong>Member since:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+        <p><strong>Last login:</strong> {{ user.last_login|date:"F d, Y g:i A"|default:"Never" }}</p>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h3>Profile Information</h3>
+        <p><strong>Location:</strong> {{ profile.location|default:"Not specified" }}</p>
+        <p><strong>Birth Date:</strong> {{ profile.birth_date|date:"F d, Y"|default:"Not provided" }}</p>
+        <p><strong>Theme:</strong> {{ profile.get_theme_display }}</p>
+        <p><strong>Bio:</strong></p>
+        <div style="background: white; padding: 1rem; border-radius: 4px; margin-top: 0.5rem;">
+            {{ profile.bio|default:"No bio provided yet." }}
+        </div>
+    </div>
+    
+    <!-- Session Information (for learning) -->
+    <div style="background: #e3f2fd; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h3>🔐 Your Current Session (How Django Knows It's You)</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="padding: 0.5rem; border: 1px solid #ddd; font-weight: bold;">Session ID:</td>
+                <td style="padding: 0.5rem; border: 1px solid #ddd; font-family: monospace; font-size: 0.8rem;">
+                    {{ session_info.session_key|truncatechars:20 }}...
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 0.5rem; border: 1px solid #ddd; font-weight: bold;">Your User ID in Session:</td>
+                <td style="padding: 0.5rem; border: 1px solid #ddd;">{{ session_info.user_id_in_session }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 0.5rem; border: 1px solid #ddd; font-weight: bold;">Session Expires:</td>
+                <td style="padding: 0.5rem; border: 1px solid #ddd;">{{ session_info.session_expiry|date:"F d, Y g:i A" }}</td>
+            </tr>
+        </table>
+        <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+            <strong>How it works:</strong> Django stores your user ID ({{ user.id }}) in the session. 
+            Every time you visit a page, Django checks this session to know you're logged in as "{{ user.username }}".
+        </p>
+    </div>
+    
+    <div style="text-align: center;">
+        <a href="{% url 'accounts:edit_profile' %}" class="btn">Edit Profile ✏️</a>
+        <a href="{% url 'accounts:session_demo' %}" class="btn" style="margin-left: 1rem;">View Session Demo 🍪</a>
+    </div>
+    
+    <!-- Database Information (for learning) -->
+    <div style="background: #e9ecef; padding: 2rem; border-radius: 8px; margin-top: 2rem;">
+        <h4>🔍 Behind the Scenes (Database Info)</h4>
+        <p><strong>User ID:</strong> {{ user.id }}</p>
+        <p><strong>Profile ID:</strong> {{ profile.id }}</p>
+        <p><strong>Profile created:</strong> {{ profile.created_at|date:"F d, Y g:i A" }}</p>
+        <p><strong>Profile updated:</strong> {{ profile.updated_at|date:"F d, Y g:i A" }}</p>
+        <p><strong>Password is hashed:</strong> {{ user.password|truncatechars:50 }}...</p>
+        <small style="color: #666;">
+            This information shows how Django stores your data in the database. 
+            Your actual password is never stored in plain text!
+        </small>
+    </div>
+</div>
+{% endblock %}

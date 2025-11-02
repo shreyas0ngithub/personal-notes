@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>📋 Your Notes ({{ notes.count }})</h2>
+    <a href="{% url 'notes:create' %}" class="btn">➕ New Note</a>
+</div>
+
+{% for note in notes %}
+    <div style="background: #f8f9fa; padding: 1.5rem; margin-bottom: 1rem; border-radius: 8px; border-left: 4px solid #007bff;">
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div style="flex: 1;">
+                <h3><a href="{% url 'notes:detail' note.pk %}" style="text-decoration: none; color: #333;">{{ note.title }}</a></h3>
+                <p style="color: #666; margin: 0.5rem 0;">{{ note.get_category_display }} • {{ note.updated_at|date:"M d, Y g:i A" }}</p>
+                <p>{{ note.content|truncatewords:30 }}</p>
+            </div>
+            <div style="margin-left: 1rem;">
+                <a href="{% url 'notes:detail' note.pk %}" class="btn" style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">View</a>
+            </div>
+        </div>
+    </div>
+{% empty %}
+    <div style="text-align: center; padding: 3rem; background: #f8f9fa; border-radius: 8px;">
+        <h3>No notes yet! 📝</h3>
+        <p>Create your first note to get started.</p>
+        <a href="{% url 'notes:create' %}" class="btn">Create First Note</a>
+    </div>
+{% endfor %}
+{% endblock %}

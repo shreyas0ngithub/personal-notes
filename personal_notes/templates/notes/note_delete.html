@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete "{{ note.title }}" - Personal Notes{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="color: #dc3545;">🗑️ Delete Note</h2>
+        <p style="color: #666;">This action cannot be undone!</p>
+    </div>
+    
+    <!-- Warning Box -->
+    <div style="background: #f8d7da; border: 2px solid #f5c6cb; color: #721c24; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 3rem;">⚠️</div>
+            <h3 style="margin: 0.5rem 0;">Are you absolutely sure?</h3>
+        </div>
+        
+        <p><strong>You are about to permanently delete:</strong></p>
+        
+        <!-- Note Preview -->
+        <div style="background: white; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border: 1px solid #dee2e6;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #333;">{{ note.title }}</h4>
+            <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">
+                {{ note.get_category_display }} • Created: {{ note.created_at|date:"M d, Y g:i A" }}
+            </p>
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-top: 1rem;">
+                <p style="margin: 0; color: #333;">{{ note.content|truncatewords:50 }}</p>
+                {% if note.content|wordcount > 50 %}
+                    <p style="color: #666; font-style: italic; margin: 0.5rem 0 0 0;">...and more content</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div style="background: #ffe6e6; padding: 1rem; border-radius: 4px; margin-top: 1rem;">
+            <p style="margin: 0; font-weight: bold;">🚨 This will permanently:</p>
+            <ul style="margin: 0.5rem 0;">
+                <li>Delete this note from the database</li>
+                <li>Remove all content and metadata</li>
+                <li>Make this note unrecoverable</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <form method="post" style="text-align: center;">
+        {% csrf_token %}
+        
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-danger" 
+                    style="background-color: #dc3545; padding: 1rem 2rem; font-size: 1.1rem; min-width: 200px;"
+                    onclick="return confirm('Are you really sure you want to delete this note? This cannot be undone!')">
+                🗑️ Yes, Delete Forever
+            </button>
+            
+            <a href="{% url 'notes:detail' note.pk %}" class="btn" 
+               style="background-color: #28a745; color: white; padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none; min-width: 200px;">
+                ✅ No, Keep Note
+            </a>
+        </div>
+        
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'notes:list' %}" style="color: #666; text-decoration: none;">← Back to Notes List</a>
+        </div>
+    </form>
+</div>
+
+<!-- Security Info -->
+<div style="background: #e8f5e8; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+    <h4>🔒 Security Check</h4>
+    <p><strong>Ownership verified:</strong></p>
+    <ul style="margin: 0.5rem 0; color: #666;">
+        <li>Note owner: {{ note.owner.username }} (ID: {{ note.owner.id }})</li>
+        <li>Current user: {{ user.username }} (ID: {{ user.id }})</li>
+        <li>Permission: ✅ You can delete this note</li>
+    </ul>
+    <p style="color: #666; font-size: 0.9rem; margin-top: 1rem;">
+        Only the note owner can delete their notes. Django automatically checks this for security.
+    </p>
+</div>
+{% endblock %}

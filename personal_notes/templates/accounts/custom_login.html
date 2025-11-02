@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Custom Login (Debug Mode) - Personal Notes{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h2 style="text-align: center; color: #333; margin-bottom: 2rem;">🔍 Login Process Debug Mode</h2>
+    
+    <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h4>What happens when you login:</h4>
+        <ol style="margin: 1rem 0;">
+            <li><strong>Step 1:</strong> Django searches for user in database</li>
+            <li><strong>Step 2:</strong> Compares password hash with stored hash</li>
+            <li><strong>Step 3:</strong> If valid, creates a session</li>
+            <li><strong>Step 4:</strong> Stores user ID in session</li>
+            <li><strong>Step 5:</strong> Sets session cookie in browser</li>
+        </ol>
+        <p><small>Check the console/terminal for detailed debug messages!</small></p>
+    </div>
+    
+    <div style="max-width: 400px; margin: 0 auto;">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" name="username" id="username" required
+                       style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" required
+                       style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%; margin-bottom: 1rem;">
+                🔍 Login with Debug Info
+            </button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <p>Use regular login: <a href="{% url 'accounts:login' %}">Normal Login</a></p>
+            <p>Don't have an account? <a href="{% url 'accounts:register' %}">Register here</a></p>
+            <p>Check session info: <a href="{% url 'accounts:session_demo' %}">Session Demo</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
